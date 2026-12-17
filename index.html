@@ -1,0 +1,369 @@
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Little Surprise 💗</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900;1000&family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        overflow-x: hidden;
+        font-family: "Nunito", sans-serif;
+        background: linear-gradient(135deg, #ffe0ed, #fff0f6, #fce1ff);
+        color: #743b59;
+        text-align: center;
+      }
+
+      .screen {
+        min-height: 100vh;
+        display: none;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 30px 20px;
+      }
+
+      .screen.active {
+        display: flex;
+      }
+
+      h1 {
+        font-weight: 1000;
+        line-height: 1.35;
+        color: #a83f70;
+        text-shadow: 2px 3px 0 white;
+      }
+
+      .start-title {
+        font-size: clamp(30px, 7vw, 58px);
+        max-width: 900px;
+        letter-spacing: 0.5px;
+      }
+
+      .subtitle {
+        font-size: 19px;
+        font-weight: 800;
+        margin: 15px;
+      }
+
+      button {
+        border: none;
+        padding: 16px 28px;
+        border-radius: 40px;
+        background: #ff8fba;
+        color: white;
+        font-family: "Nunito", sans-serif;
+        font-size: 17px;
+        font-weight: 1000;
+        cursor: pointer;
+        box-shadow: 0 6px 0 #e66e9e;
+        transition: 0.2s;
+        margin: 15px;
+      }
+
+      button:hover {
+        transform: translateY(-4px) scale(1.04);
+      }
+
+      button:active {
+        transform: translateY(2px);
+      }
+
+      .big-font {
+        font-family: "Pacifico", cursive;
+        font-size: clamp(45px, 10vw, 90px);
+        color: #ec5796;
+        text-shadow: 3px 4px white;
+      }
+
+      .animal {
+        position: fixed;
+        width: 125px;
+        height: 125px;
+        object-fit: cover;
+        border: 6px solid white;
+        border-radius: 25px;
+        box-shadow: 0 5px 20px #d78bab66;
+        z-index: 5;
+        animation: pop 0.5s ease;
+        pointer-events: none;
+      }
+
+      @keyframes pop {
+        from {
+          transform: scale(0) rotate(-20deg);
+        }
+        to {
+          transform: scale(1) rotate(0);
+        }
+      }
+
+      .message {
+        position: fixed;
+        background: white;
+        padding: 13px 20px;
+        border-radius: 25px;
+        font-size: 16px;
+        font-weight: 1000;
+        color: #d34d8a;
+        box-shadow: 0 5px 15px #d78bab55;
+        z-index: 6;
+        animation: pop 0.4s ease;
+        pointer-events: none;
+        max-width: 230px;
+      }
+
+      .floating {
+        position: fixed;
+        bottom: -40px;
+        font-size: 25px;
+        animation: floatUp 6s linear forwards;
+        pointer-events: none;
+      }
+
+      @keyframes floatUp {
+        to {
+          transform: translateY(-110vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      .final-text {
+        font-family: "Pacifico", cursive;
+        font-size: clamp(45px, 10vw, 95px);
+        color: #ed4d96;
+        text-shadow: 3px 4px white;
+        animation: pop 0.8s ease;
+      }
+
+      .final-name {
+        font-size: clamp(25px, 6vw, 48px);
+        font-weight: 1000;
+        color: #9c5275;
+      }
+
+      .heart {
+        font-size: 45px;
+        animation: heartbeat 1s infinite alternate;
+      }
+
+      @keyframes heartbeat {
+        to {
+          transform: scale(1.2);
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- BACKGROUND MUSIC -->
+    <audio id="bgMusic" loop preload="auto">
+      <source
+        src="https://github.com/notyuvan2509/my-audio/raw/refs/heads/main/Shikanoko%20Nokonoko%20Koshitantan%20-%20Opening%20FULL%20_Shikairo%20Days_%20by%20Deer%20Club%20(Lyrics).mp3"
+        type="audio/mpeg"
+      />
+    </audio>
+
+    <!-- FIRST PAGE -->
+    <section id="first" class="screen active">
+      <div class="heart">💗</div>
+
+      <h1 class="start-title">
+        HELLOOWWW MY FAVOURITEE RESHUUU CHELLOOO 🤎😘🥰
+      </h1>
+
+      <p class="subtitle">a tiny little surprise made just for you 🎀</p>
+
+      <button onclick="startSurprise()">OPEN YOUR SURPRISE 💌</button>
+
+      <p>pssst... you're about to enter a very silly place 🦌</p>
+    </section>
+
+    <!-- SECOND PAGE -->
+    <section id="second" class="screen">
+      <h1 class="start-title">HEYYYY YOUUU!! 💗</h1>
+
+      <h2 class="big-font">Welcome to your little happy place!</h2>
+
+      <p class="subtitle">
+        filled with cute animals, random nonsense and lots of love 🎀
+      </p>
+
+      <button onclick="showFinal()">AWWW 💗</button>
+    </section>
+
+    <!-- FINAL PAGE -->
+    <section id="final" class="screen">
+      <div class="heart">💗💗💗</div>
+
+      <div class="final-text">I LOVEEE YOUUU!!</div>
+
+      <div class="final-name">MY FAVOURITEE RESHUUU 🤎</div>
+
+      <p class="subtitle">
+        you're literally one of my favourite humans everrr 🥹
+      </p>
+
+      <div class="heart">🦌🎀💗</div>
+    </section>
+
+    <script>
+      const animalPhotos = [
+        "https://images.unsplash.com/photo-1533738363-b7f9aef128ce?w=400",
+        "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=400",
+        "https://images.unsplash.com/photo-1543852786-1cf6624b9987?w=400",
+        "https://images.unsplash.com/photo-1551717743-49959800b1f6?w=400",
+        "https://images.unsplash.com/photo-1501820488136-72669149e0d4?w=400",
+        "https://images.unsplash.com/photo-1535268647677-300dbf3d78d1?w=400",
+        "https://images.unsplash.com/photo-1425082661705-1834bfd09dca?w=400",
+        "https://images.unsplash.com/photo-1474511320723-9a56873867b5?w=400",
+        "https://images.unsplash.com/photo-1517849845537-4d257902454a?w=400",
+        "https://images.unsplash.com/photo-1526336024174-e58f5cdd8e13?w=400",
+        "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=400"
+      ];
+
+      const messages = [
+        "look who's being adorable again 🙄💗",
+        "certified cutie patootie detected 🎀",
+        "BREAKING NEWS: RESHU IS STILL CUTE 🚨",
+        "who gave you permission to be this precious??",
+        "sending 827 virtual hugs rn 🫂",
+        "NOKOTAN APPROVES THIS MESSAGE 🦌",
+        "stop being so cute challenge (impossible)",
+        "you deserve all the little happy things 💗",
+        "a wild cutie appeared!!",
+        "WARNING: excessive adorableness detected",
+        "you are somebody's favourite notification 🥹",
+        "tiny reminder: you're amazinggg",
+        "the deer council has accepted you 🦌",
+        "plot twist: you're the main character",
+        "have a little flower 🌷",
+        "this website is 99% cuteness and 1% deer",
+        "you're literally sunshine in human form ☀️",
+        "emergency cuteness delivery 🚚💗",
+        "the universe said: make Reshu smile",
+        "no thoughts, just cute animals",
+        "you passed the vibe check 🎀",
+        "officially too adorable to handle",
+        "a little happiness for your dayyy",
+        "NOKOTAN IS WATCHING 👀🦌",
+        "you make ordinary days special",
+        "sending you a pocketful of happiness",
+        "CUTENESS LEVEL: UNLIMITED",
+        "this is your reminder to smile 💗",
+        "deerly beloved, you're adorable"
+      ];
+
+      const floatingEmojis = [
+        "💗",
+        "💕",
+        "🎀",
+        "🌷",
+        "✨",
+        "🦌",
+        "🐰",
+        "🐱",
+        "⭐"
+      ];
+
+      let chaosStarted = false;
+      let timers = [];
+
+      function changeScreen(id) {
+        document.querySelectorAll(".screen").forEach((screen) => {
+          screen.classList.remove("active");
+        });
+
+        document.getElementById(id).classList.add("active");
+      }
+
+      function startSurprise() {
+        changeScreen("second");
+
+        const music = document.getElementById("bgMusic");
+        music.volume = 0.45;
+
+        music.play().catch(() => {
+          console.log("Audio could not start. Check the audio link.");
+        });
+
+        if (chaosStarted) return;
+        chaosStarted = true;
+
+        timers.push(setInterval(showAnimal, 850));
+        timers.push(setInterval(showMessage, 950));
+        timers.push(setInterval(showFloating, 450));
+
+        timers.push(setTimeout(showFinal, 25000));
+      }
+
+      function showAnimal() {
+        const img = document.createElement("img");
+
+        img.src = animalPhotos[Math.floor(Math.random() * animalPhotos.length)];
+
+        img.className = "animal";
+        img.style.left = Math.random() * 75 + "vw";
+        img.style.top = Math.random() * 75 + "vh";
+
+        document.body.appendChild(img);
+
+        setTimeout(() => img.remove(), 4500);
+      }
+
+      function showMessage() {
+        const card = document.createElement("div");
+
+        card.className = "message";
+
+        card.innerText = messages[Math.floor(Math.random() * messages.length)];
+
+        card.style.left = Math.random() * 65 + "vw";
+        card.style.top = Math.random() * 75 + "vh";
+
+        document.body.appendChild(card);
+
+        setTimeout(() => card.remove(), 3500);
+      }
+
+      function showFloating() {
+        const emoji = document.createElement("div");
+
+        emoji.className = "floating";
+
+        emoji.innerText =
+          floatingEmojis[Math.floor(Math.random() * floatingEmojis.length)];
+
+        emoji.style.left = Math.random() * 95 + "vw";
+
+        document.body.appendChild(emoji);
+
+        setTimeout(() => emoji.remove(), 6000);
+      }
+
+      function showFinal() {
+        timers.forEach((timer) => {
+          clearInterval(timer);
+          clearTimeout(timer);
+        });
+
+        timers = [];
+
+        changeScreen("final");
+      }
+    </script>
+  </body>
+</html>
+```
